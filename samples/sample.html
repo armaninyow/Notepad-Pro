@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- Syntax class sample for HTML (Comment) -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Syntax sample &amp; test</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* css comment */
+        @media (max-width: 600px) { .box { display: none; } }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            color: #333;
+            width: calc(100% - 12px);
+        }
+        div.container > p#intro:hover::before {
+            content: "\201C quoted";
+            background: url('image.png');
+        }
+        .broken { color: "unterminated; }
+    </style>
+</head>
+<body class="main page" id="top" data-value='single'>
+    <h1>Heading &lt;escaped&gt; &#169; &copy; &nbsp;</h1>
+    <p class="intro">Paragraph with <b>bold</b>, <a href="https://example.com" target="_blank">a link</a> and text.</p>
+    <img src="pic.png" alt="picture" />
+    <input type="text" name="field" disabled>
+    <ul>
+        <li>One</li>
+        <li>Two</li>
+    </ul>
+    <!-- another comment -->
+    <![CDATA[ Raw <text> & stuff that is not parsed ]]>
+    <script>
+        // js comment
+        import { x } from "mod";
+        const MAX = 100;
+        class Animal extends Base {
+            constructor(name) { this.name = name; }
+            speak(volume) { return `${this.name} ${volume}`; }
+        }
+        class Label { get text() { return this.name; } }
+        @decorator
+        class Decorated {}
+        function greet(name, greeting) {
+            return greeting + ", " + name + "!\n\u00e9 \"q\"";
+        }
+        const obj = { key: 1, nested: { deep: true } };
+        const yes = true, nothing = null, n = 0xFF, f = 3.14e-2;
+        for (let i = 0; i < 10; i++) { if (i > 5) break; }
+        console.log(greet("World", "Hello"), Math.PI);
+    </script>
+</body>
+</html>

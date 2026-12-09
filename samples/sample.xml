@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Syntax class sample for XML (Comment) -->
+<!DOCTYPE note SYSTEM "note.dtd">
+<root xmlns="http://example.com/ns" xmlns:x="http://example.com/x" version='1.0'>
+    <item id="1" name="first" enabled="true">Text with entities &amp; &lt;tag&gt; &#169; &#xA9; &copy;</item>
+    <x:item x:attr="value" />
+    <empty/>
+    <nested>
+        <child key="a">one</child>
+        <child key="b">two</child>
+    </nested>
+    <data><![CDATA[ Raw <text> & stuff that is not parsed ]]></data>
+    <?target processing-instruction data?>
+    <!-- another comment -->
+</root>

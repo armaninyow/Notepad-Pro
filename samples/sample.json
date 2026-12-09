@@ -1,0 +1,23 @@
+// Syntax class sample for JSON (Comment)
+/* block comment */
+{
+  "name": "sample",
+  "version": 1.0,
+  "count": 123,
+  "negative": -45,
+  "float": 3.14e-2,
+  "yes": true,
+  "no": false,
+  "nothing": null,
+  "text": "Hello \"world\"\n\t\u00e9\\ done",
+  "empty": "",
+  "list": [1, 2, 3, "four", true, null],
+  "nested": {
+    "deep": {
+      "key": "value",
+      "array": [{ "a": 1 }, { "b": 2 }]
+    }
+  },
+  "bad_word": undefined,
+  "unterminated": "this string never closes
+}
