@@ -53,6 +53,7 @@ SyntaxColors:
     Property: '#79C0FF'
     Entity: '#79C0FF'
     Punctuation: '#F0F6FC'
+    Section: '#F0F6FC'
   Light:
     Default: '#1F2328'
     Keyword: '#CF222E'
@@ -92,4 +93,5 @@ SyntaxColors:
     Property: '#0550AE'
     Entity: '#0550AE'
     Punctuation: '#1F2328'
+    Section: '#1F2328'
 ```
