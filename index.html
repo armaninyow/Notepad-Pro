@@ -13,7 +13,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,"Seg
 header{padding:14px 20px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:16px}
 .ver{color:var(--mut);font-size:13px;white-space:nowrap}
 h1{font-size:18px;margin:0}header p{margin:2px 0 0;color:var(--mut)}
-main{display:grid;grid-template-columns:360px 260px minmax(0,1fr);gap:14px;padding:14px;flex:1;min-height:0}
+main{display:grid;grid-template-columns:410px 260px minmax(0,1fr);gap:14px;padding:14px;flex:1;min-height:0}
 @media(max-width:1100px){body{overflow:auto;display:block}main{grid-template-columns:1fr;height:auto}section{min-height:420px}}
 section{border:1px solid var(--bd);border-radius:8px;background:var(--pn);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 section>h2{font-size:13px;margin:0;padding:9px 12px;border-bottom:1px solid var(--bd)}
@@ -22,7 +22,9 @@ label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
 input[type=text],select{width:100%;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
 table{width:100%;border-collapse:collapse;margin-top:10px}
 th,td{text-align:left;padding:3px 4px;border-bottom:1px solid var(--bd);font-size:12px}
-td input[type=text]{font:12px Consolas,monospace;padding:3px 5px;width:78px}
+td input[type=text]{font:12px Consolas,monospace;padding:3px 5px;width:72px}
+td:first-child{white-space:nowrap}
+.body{overflow-x:hidden}
 .c{display:flex;gap:4px;align-items:center}
 input[type=color]{width:26px;height:24px;padding:0;border:1px solid var(--bd);border-radius:4px;background:none}
 button{padding:7px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}

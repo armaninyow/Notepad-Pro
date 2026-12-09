@@ -72,22 +72,28 @@ jobs:
               for (const k of KEYS) yaml += `    ${k}: '${colors[m][k]}'\n`;
             }
 
-            const file =
-`# ${name}
-###### version: ${version}
-
-${credits ? `Credits: ${credits}\n\n` : ''}> [!NOTE]
-> Copy the block below and paste it into Windhawk:
-> 
-> Notepad Pro > Settings tab > Textual mode
->
-> Just be sure to replace only the \`SyntaxColors\` section and leave the rest of your existing settings intact.
->
-> A value that is empty or not valid falls back to its default.
-
-\`\`\`
-${yaml}\`\`\`
-`;
+            const lines = [
+              `# ${name}`,
+              `###### version: ${version}`,
+              ''
+            ];
+            if (credits) lines.push(`Credits: ${credits}`, '');
+            lines.push(
+              '> [!NOTE]',
+              '> Copy the block below and paste it into Windhawk:',
+              '> ',
+              '> Notepad Pro > Settings tab > Textual mode',
+              '>',
+              '> Just be sure to replace only the `SyntaxColors` section and leave the rest of your existing settings intact.',
+              '>',
+              '> A value that is empty or not valid falls back to its default.',
+              '',
+              '```',
+              yaml.trimEnd(),
+              '```',
+              ''
+            );
+            const file = lines.join('\n');
 
             fs.mkdirSync('themes', { recursive: true });
             fs.writeFileSync(`themes/${name}.md`, file);
