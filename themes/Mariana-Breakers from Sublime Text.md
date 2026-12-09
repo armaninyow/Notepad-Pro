@@ -1,4 +1,4 @@
-# Mariana/Breakers from Sublime Text
+# Mariana-Breakers from Sublime Text
 ###### version: 1.0
 
 Credits: Colors from Sublime Text's Mariana and Breakers schemes by Sublime HQ Pty Ltd and Dmitri Voronianski. Not affiliated with Sublime HQ.
@@ -53,6 +53,7 @@ SyntaxColors:
     Property: '#D8DEE9'
     Entity: '#C695C6'
     Punctuation: '#5FB4B4'
+    Section: '#D8DEE9'
   Light:
     Default: '#333333'
     Keyword: '#C695C6'
@@ -92,4 +93,5 @@ SyntaxColors:
     Property: '#333333'
     Entity: '#C695C6'
     Punctuation: '#5FB4B4'
+    Section: '#333333'
 ```
