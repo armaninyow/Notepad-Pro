@@ -1,4 +1,4 @@
-# Dark Modern/Light Modern from VS Code
+# Dark Modern-Light Modern from VS Code
 ###### version: 1.0
 
 Credits: Colors from Visual Studio Code's Dark Modern and Light Modern themes by Microsoft. Not affiliated with Microsoft.
@@ -53,6 +53,7 @@ SyntaxColors:
     Property: '#9CDCFE'
     Entity: '#569CD6'
     Punctuation: '#808080'
+    Section: '#CCCCCC'
   Light:
     Default: '#3B3B3B'
     Keyword: '#0000FF'
@@ -92,4 +93,5 @@ SyntaxColors:
     Property: '#E50000'
     Entity: '#0000FF'
     Punctuation: '#800000'
+    Section: '#3B3B3B'
 ```
