@@ -11,5 +11,7 @@
     </nested>
     <data><![CDATA[ Raw <text> & stuff that is not parsed ]]></data>
     <?target processing-instruction data?>
+    <note>Text with (parentheses), [brackets], {braces} and 1 + 1 = 2</note>
+    <broken attr="unterminated>
     <!-- another comment -->
 </root>

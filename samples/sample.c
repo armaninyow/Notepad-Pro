@@ -39,7 +39,10 @@ int main(int argc, char **argv) {
     void *nothing = NULL;
     void *modern = nullptr; /* C23 */
     size_t sz = sizeof(int);
-    void *self = this; /* not valid C: only here to exercise the ThisSuper class */
+    int win = TRUE, lose = FALSE;
+    const char *fn = __func__;
+    const char *file = __FILE__;
+    int line = __LINE__;
 
     for (int i = 0; i < 10; ++i) {
         if (i % 2 == 0 && ok || !ok) {

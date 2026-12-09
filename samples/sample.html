@@ -46,7 +46,7 @@
         function greet(name, greeting) {
             return greeting + ", " + name + "!\n\u00e9 \"q\"";
         }
-        const obj = { key: 1, nested: { deep: true } };
+        const obj = { key: 1, "quoted-key": 2, nested: { deep: true } };
         const yes = true, nothing = null, n = 0xFF, f = 3.14e-2;
         for (let i = 0; i < 10; i++) { if (i > 5) break; }
         console.log(greet("World", "Hello"), Math.PI);

@@ -50,6 +50,9 @@ int main(int argc, char** argv) {
     void* nothing = nullptr;
     int* np = NULL;
     size_t sz = sizeof(int);
+    int win = TRUE, lose = FALSE;
+    const char* fn = __func__;
+    int line = __LINE__;
     std::vector<int> v;
     auto lam = [&](int a, int b) { return a + b; };
 

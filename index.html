@@ -51,7 +51,6 @@ small{color:var(--mut)}
     <label>Version</label><input type="text" id="ver" value="1.0" maxlength="20">
     <label>Credits</label><input type="text" id="cred" placeholder="Your name or handle" maxlength="300">
     <table><thead><tr><th>Class</th><th>Dark</th><th>Light</th></tr></thead><tbody id="rows"></tbody></table>
-    <small>CharLiteral is not painted by any language yet.</small>
   </div>
 </section>
 <section>
@@ -74,9 +73,9 @@ small{color:var(--mut)}
 </main>
 <script>
 const REPO='armaninyow/Notepad-Pro';
-const K='Default Keyword Type String Comment Number Preprocessor Constant DeclarationKeyword ControlKeyword Modifier PrimitiveType ClassName InheritedClass MethodDeclaration MethodCall AnnotationAt AnnotationName ThisSuper Escape TextBlock CharLiteral StringQuote Parameter DocTag DocParam DocRef Operator Separator Key Tag Attribute Invalid Accessor LibraryConstant Property Entity Punctuation'.split(' ');
-const D0='D8DEE9 C695C6 6699CC 99C794 A6ACB9 F9AE58 C695C6 EC5F66 C695C6 C695C6 EC5F66 C695C6 F9AE58 5FB4B4 5FB4B4 6699CC 5FB4B4 6699CC EC5F66 C695C6 99C794 C695C6 5FB4B4 F9AE58 EC5F66 F9AE58 6699CC F97B58 A6ACB9 5FB4B4 EC5F66 C695C6 EC5F66 A6ACB9 C695C6 D8DEE9 C695C6 5FB4B4'.split(' ');
-const L0='333333 C695C6 6699CC 80B979 999999 F9AE58 C695C6 EC5F66 C695C6 C695C6 EC5F66 C695C6 F9AE58 5FB4B4 5FB4B4 6699CC 5FB4B4 6699CC EC5F66 C695C6 80B979 C695C6 5FB4B4 F9AE58 EC5F66 F9AE58 6699CC F97B58 AC7A68 5FB4B4 EC5F66 C695C6 EC5F66 F97B58 C695C6 333333 C695C6 5FB4B4'.split(' ');
+const K='Default Keyword Type String Comment Number Preprocessor Constant DeclarationKeyword ControlKeyword Modifier PrimitiveType ClassName InheritedClass MethodDeclaration MethodCall AnnotationAt AnnotationName ThisSuper Escape TextBlock CharLiteral StringQuote Parameter DocTag DocParam DocRef Operator Separator Key Tag Attribute Invalid Accessor LibraryConstant Property Entity Punctuation Section'.split(' ');
+const D0='EDEDED CC7BF4 FBAD60 9BE963 818898 5EEDED CC7BF4 5EEDED CC7BF4 CC7BF4 CC7BF4 CC7BF4 FBAD60 FBAD60 70B8FF 70B8FF D3D7DE 70B8FF CC7BF4 5EEDED 9BE963 9BE963 9BE963 F7AB5F CC7BF4 818898 818898 EDEDED EDEDED F47B85 F47B85 F07580 F47B85 EDEDED 5EEDED F47B85 5EEDED D3D7DE FFFFFF'.split(' ');
+const L0='1A1A1A 8100C2 B34A00 008000 6E7687 008080 8100C2 008080 8100C2 8100C2 8100C2 8100C2 B34A00 B34A00 0051C2 0051C2 2B303B 0051C2 8100C2 008080 008000 008000 008000 B84F05 8100C2 6E7687 6E7687 1A1A1A 1A1A1A B80A18 B80A18 BD0F1E B80A18 1A1A1A 008080 B80A18 008080 2B303B 000000'.split(' ');
 const $=id=>document.getElementById(id);
 const C={Dark:D0.map(h=>'#'+h),Light:L0.map(h=>'#'+h)};
 let samples={};
@@ -127,6 +126,7 @@ function preview(){
 }
 
 function parseTheme(md){
+  C.Dark=D0.map(h=>'#'+h);C.Light=L0.map(h=>'#'+h); // missing classes fall back to the defaults
   const g=re=>(md.match(re)||[])[1];
   $('name').value=g(/^# (.+)$/m)||'';
   $('ver').value=g(/^###### version:\s*(.+)$/m)||'1.0';

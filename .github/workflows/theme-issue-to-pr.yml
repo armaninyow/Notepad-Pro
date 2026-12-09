@@ -45,7 +45,7 @@ jobs:
             if (match[1].length > 20000) return fail('the submission is too large.');
             const src = match[1];
 
-            const KEYS = 'Default Keyword Type String Comment Number Preprocessor Constant DeclarationKeyword ControlKeyword Modifier PrimitiveType ClassName InheritedClass MethodDeclaration MethodCall AnnotationAt AnnotationName ThisSuper Escape TextBlock CharLiteral StringQuote Parameter DocTag DocParam DocRef Operator Separator Key Tag Attribute Invalid Accessor LibraryConstant Property Entity Punctuation'.split(' ');
+            const KEYS = 'Default Keyword Type String Comment Number Preprocessor Constant DeclarationKeyword ControlKeyword Modifier PrimitiveType ClassName InheritedClass MethodDeclaration MethodCall AnnotationAt AnnotationName ThisSuper Escape TextBlock CharLiteral StringQuote Parameter DocTag DocParam DocRef Operator Separator Key Tag Attribute Invalid Accessor LibraryConstant Property Entity Punctuation Section'.split(' ');
 
             // Collect only the values we expect; everything else is ignored
             const colors = { Dark: {}, Light: {} };
