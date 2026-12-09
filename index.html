@@ -76,8 +76,9 @@ const REPO='armaninyow/Notepad-Pro';
 const K='Default Keyword Type String Comment Number Preprocessor Constant DeclarationKeyword ControlKeyword Modifier PrimitiveType ClassName InheritedClass MethodDeclaration MethodCall AnnotationAt AnnotationName ThisSuper Escape TextBlock CharLiteral StringQuote Parameter DocTag DocParam DocRef Operator Separator Key Tag Attribute Invalid Accessor LibraryConstant Property Entity Punctuation Section'.split(' ');
 const D0='EDEDED CC7BF4 FBAD60 9BE963 818898 5EEDED CC7BF4 5EEDED CC7BF4 CC7BF4 CC7BF4 CC7BF4 FBAD60 FBAD60 70B8FF 70B8FF D3D7DE 70B8FF CC7BF4 5EEDED 9BE963 9BE963 9BE963 F7AB5F CC7BF4 818898 818898 EDEDED EDEDED F47B85 F47B85 F07580 F47B85 EDEDED 5EEDED F47B85 5EEDED D3D7DE FFFFFF'.split(' ');
 const L0='1A1A1A 8100C2 B34A00 008000 6E7687 008080 8100C2 008080 8100C2 8100C2 8100C2 8100C2 B34A00 B34A00 0051C2 0051C2 2B303B 0051C2 8100C2 008080 008000 008000 008000 B84F05 8100C2 6E7687 6E7687 1A1A1A 1A1A1A B80A18 B80A18 BD0F1E B80A18 1A1A1A 008080 B80A18 008080 2B303B 000000'.split(' ');
+const blank=()=>({Dark:K.map(()=>'#FFFFFF'),Light:K.map(()=>'#000000')}); // New theme starts all white (dark) / all black (light)
 const $=id=>document.getElementById(id);
-const C={Dark:D0.map(h=>'#'+h),Light:L0.map(h=>'#'+h)};
+const C=blank();
 let samples={};
 const HEX=/^#[0-9A-Fa-f]{6}$/;
 
@@ -141,7 +142,7 @@ function parseTheme(md){
 }
 
 $('existing').onchange=async e=>{
-  if(!e.target.value){C.Dark=D0.map(h=>'#'+h);C.Light=L0.map(h=>'#'+h);$('name').value='';$('cred').value='';$('ver').value='1.0';syncInputs();update();return;}
+  if(!e.target.value){Object.assign(C,blank());$('name').value='';$('cred').value='';$('ver').value='1.0';syncInputs();update();return;}
   try{const r=await fetch('themes/'+encodeURIComponent(e.target.value));parseTheme(await r.text());}
   catch{alert('Could not load that theme.');}
 };
