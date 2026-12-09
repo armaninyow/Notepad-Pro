@@ -8,11 +8,13 @@
 :root{--bg:#fff;--fg:#1f2328;--mut:#59636e;--bd:#d1d9e0;--pn:#f6f8fa;--ac:#0969da}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#f0f6fc;--mut:#9198a1;--bd:#3d444d;--pn:#151b23;--ac:#4493f8}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,"Segoe UI",sans-serif}
-header{padding:14px 20px;border-bottom:1px solid var(--bd)}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{padding:14px 20px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ver{color:var(--mut);font-size:13px;white-space:nowrap}
 h1{font-size:18px;margin:0}header p{margin:2px 0 0;color:var(--mut)}
-main{display:grid;grid-template-columns:minmax(320px,1fr) minmax(300px,1fr) minmax(360px,1.3fr);gap:14px;padding:14px;height:calc(100vh - 66px)}
-@media(max-width:1100px){main{grid-template-columns:1fr;height:auto}}
+main{display:grid;grid-template-columns:360px 260px minmax(0,1fr);gap:14px;padding:14px;flex:1;min-height:0}
+@media(max-width:1100px){body{overflow:auto;display:block}main{grid-template-columns:1fr;height:auto}section{min-height:420px}}
 section{border:1px solid var(--bd);border-radius:8px;background:var(--pn);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 section>h2{font-size:13px;margin:0;padding:9px 12px;border-bottom:1px solid var(--bd)}
 .body{padding:10px 12px;overflow:auto;flex:1;min-height:0}
@@ -31,19 +33,21 @@ pre#out{margin:0;font:12px/1.5 Consolas,monospace;white-space:pre;color:var(--fg
 .tabs select{width:auto}
 #pv{margin:0;flex:1;overflow:auto;padding:12px 14px;font:13px/1.5 Consolas,"Cascadia Mono",monospace;white-space:pre;tab-size:4}
 small{color:var(--mut)}
+.note{margin:0;padding:0 12px 12px;font-size:12px;color:var(--mut)}
+.note code{font:11px Consolas,monospace}
 </style>
 </head>
 <body>
-<header><h1>Notepad Pro Theme Helper</h1><p>Edit the syntax colors, preview them, then copy them or submit your theme to the repo. No fork or pull request needed.</p></header>
+<header><div><h1>Notepad Pro Theme Helper</h1><p>Edit the syntax colors, preview them, then copy them or submit your theme to the repo. No fork or pull request needed.</p></div><div class="ver">For Notepad Pro 1.5.0</div></header>
 <main>
 <section>
   <h2>1. Edit colors</h2>
   <div class="body">
     <label>Start from an existing theme</label>
-    <select id="existing"><option value="">New theme (Mariana/Breakers defaults)</option></select>
-    <label>Theme name</label><input type="text" id="name" placeholder="e.g. Dracula from Sublime Text" maxlength="80">
+    <select id="existing"><option value="">New theme</option></select>
+    <label>Theme name</label><input type="text" id="name" placeholder="Name your theme" maxlength="80">
     <label>Version</label><input type="text" id="ver" value="1.0" maxlength="20">
-    <label>Credits</label><input type="text" id="cred" placeholder="Colors from ... by ... Not affiliated with ..." maxlength="300">
+    <label>Credits</label><input type="text" id="cred" placeholder="Your name or handle" maxlength="300">
     <table><thead><tr><th>Class</th><th>Dark</th><th>Light</th></tr></thead><tbody id="rows"></tbody></table>
     <small>CharLiteral is not painted by any language yet.</small>
   </div>
@@ -53,14 +57,15 @@ small{color:var(--mut)}
   <div class="body"><pre id="out"></pre></div>
   <div class="bar">
     <button id="copy">Copy</button>
-    <button id="submit" class="p">Submit theme to the repo</button>
+    <button id="submit" class="p">Submit</button>
   </div>
+  <p class="note">Just be sure to replace only the <code>SyntaxColors</code> section and leave the rest of your existing settings intact.</p>
 </section>
 <section>
   <h2>3. Preview</h2>
   <div class="tabs">
     <select id="file"></select>
-    <select id="mode"><option value="Dark">Dark (#272727)</option><option value="Light">Light (#F9F9F9)</option></select>
+    <select id="mode"><option value="Dark">Dark Mode</option><option value="Light">Light Mode</option></select>
   </div>
   <pre id="pv"></pre>
 </section>

@@ -26,25 +26,6 @@ A pull request is created automatically from your submission, and it will be rev
 
 Don't want to submit? Use the **Copy** button to copy the `SyntaxColors` block and paste it straight into Windhawk.
 
-## Repository layout
-
-| Path | What it is |
-|---|---|
-| `index.html` | The Theme Helper page (served with GitHub Pages) |
-| `themes/` | One `.md` file per theme |
-| `samples/` | Sample files for each supported language, and `preview.json` (the preview data) |
-| `.github/workflows/theme-issue-to-pr.yml` | Turns a `[Theme]` issue into a pull request |
-
-## Setup (maintainer)
-
-1. In **Settings > Pages**, deploy from the `main` branch, root folder.
-2. In **Settings > Actions > General**, allow workflows to create pull requests.
-
-## Notes
-
-* The sample files in `samples/` contain every syntax class each language can produce. `CharLiteral` isn't painted by any language yet, so changing it has no visible effect.
-* `samples/preview.json` holds each sample's text and the class of every character, generated with the mod's own tokenizer. Regenerate it if the samples or the mod's tokenizer change.
-
 ## Themes
 
 | Theme | Source |
