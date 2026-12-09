@@ -153,6 +153,7 @@ $('copy').onclick=async()=>{
 $('submit').onclick=()=>{
   const name=$('name').value.trim();
   if(!/^[\p{L}\p{N}][\p{L}\p{N} ()\-_.'\/]{0,80}$/u.test(name)){alert('Please enter a theme name (letters, numbers, spaces and ()-_.\' only).');return;}
+  if(!$('cred').value.trim()){alert('Please enter your credits (your name or handle).');return;}
   const safe=name.replace(/\//g,'-');$('name').value=safe;
   const body='Submitted via the Notepad Pro Theme Helper.\n\n````markdown\n'+fileText()+'````\n';
   const url=`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('[Theme] '+safe)}&body=${encodeURIComponent(body)}`;
