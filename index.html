@@ -58,7 +58,7 @@ label.sw{display:flex;flex-direction:row-reverse;align-items:center;gap:8px;marg
     <label>Version</label><input type="text" id="ver" value="1.0" maxlength="20">
     <label>Credits</label><input type="text" id="cred" placeholder="Your name or handle" maxlength="300">
     <table><thead><tr><th>Class</th><th>Dark</th><th>Light</th></tr></thead><tbody id="rows"></tbody></table>
-    <small>A value that is empty or not valid falls back to its default.</small>
+    <small>A value that is empty or invalid falls back to the mod's default for that class.</small>
   </div>
 </section>
 <section>
@@ -120,7 +120,7 @@ function yaml(){
 }
 function fileText(){
   const name=$('name').value.trim()||'Untitled',v=$('ver').value.trim()||'1.0',cr=$('cred').value.trim().replace(/\s+/g,' ');
-  return `# ${name}\n###### version: ${v}\n\n${cr?'Credits: '+cr+'\n\n':''}> [!NOTE]\n> Copy the block below and paste it into Windhawk:\n> \n> Notepad Pro > Settings tab > Textual mode\n>\n> Just be sure to replace only the \`SyntaxColors\` section and leave the rest of your existing settings intact.\n>\n> A value that is empty or not valid falls back to its default.\n\n\`\`\`\n${yaml()}\`\`\`\n`;
+  return `# ${name}\n###### version: ${v}\n\n${cr?'Credits: '+cr+'\n\n':''}> [!NOTE]\n> Copy the block below and paste it into Windhawk:\n> \n> Notepad Pro > Settings tab > Textual mode\n>\n> Just be sure to replace only the \`SyntaxColors\` section and leave the rest of your existing settings intact.\n>\n> A value that is empty or invalid falls back to the mod's default for that class.\n\n\`\`\`\n${yaml()}\`\`\`\n`;
 }
 function update(){$('out').textContent=yaml();preview();}
 
