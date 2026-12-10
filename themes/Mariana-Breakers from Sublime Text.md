@@ -10,7 +10,7 @@ Credits: Colors from Sublime Text's Mariana and Breakers schemes by Sublime HQ P
 >
 > Just be sure to replace only the `SyntaxColors` section and leave the rest of your existing settings intact.
 >
-> A value that is empty or not valid falls back to its default.
+> A value that is empty or invalid falls back to the mod's default for that class.
 
 ```
 SyntaxColors:
