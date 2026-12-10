@@ -34,3 +34,5 @@ Don't want to submit? Use the **Copy** button to copy the `SyntaxColors` block a
 | Dark Modern/Light Modern | Visual Studio Code  |                                 |
 
 Credits for each palette are in the theme files. Not affiliated with any of the projects above.
+
+If you spot a problem with the syntax highlighting itself (not related to themes), please [submit an issue here](https://github.com/ramensoftware/windhawk-mods/issues).
