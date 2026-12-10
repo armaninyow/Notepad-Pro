@@ -64,6 +64,7 @@ def main():
     mapping: Dict[str, Optional[int]] = {}
     squares = [x * x for x in range(10) if x % 2 == 0]
     fn = lambda a, b: a + b
+    scores: Dict[str, int] = {"a": 1}
     print(len(items), os.path.join("a", "b"), system.argv)
     greet("World")
 

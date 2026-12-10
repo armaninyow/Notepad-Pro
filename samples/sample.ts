@@ -51,6 +51,8 @@ function greet<T>(name: string, greeting: string = "Hello"): string {
 const arrow = (a: number, b: number): number => a + b;
 const obj = { key: 1, "quoted-key": 2, nested: { deep: true } };
 const arr: number[] = [1, 2, 3];
+const small = arr.filter(x => x < 3).map(y => y);
+arr.forEach(item => { console.log(item); });
 const num = 123, hex = 0xFF, bin = 0b1010, flt = 3.14e-2, big = 10n;
 const yes = true, no = false, nothing = null, und = undefined;
 const str: string = 'single "inner"';

@@ -66,6 +66,11 @@ public class Sample extends Base implements Shape, Comparable<Sample> {
             """;
         Sample sample = new Sample();
         sample.items.add(s);
+        if (dec < 3) sample.items.forEach(x -> x.length());
+        Runnable task = () -> System.out.println("run");
+        java.util.function.Function<Integer, Integer> inc = n -> n + 1;
+        java.util.Comparator<String> cmp = (p, q) -> p.compareTo(q);
+        String label = switch (dec) { case 1 -> "one"; default -> "other"; };
         System.out.println(sample.area());
 
         for (int i = 0; i < 10; i++) {

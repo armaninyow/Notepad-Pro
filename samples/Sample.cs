@@ -67,6 +67,7 @@ namespace Demo.App
             char c = 'x';
             char nl = '\n';
             string s = "Hello \"world\"\t\u00e9\\";
+            string empty = ""; // empty string
             string verbatim = @"C:\path\file";
             string interp = $"Value: {dec} and {s}";
             var sample = new Sample(5);

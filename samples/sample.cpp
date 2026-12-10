@@ -51,6 +51,7 @@ int main(int argc, char** argv) {
     int* np = NULL;
     size_t sz = sizeof(int);
     int win = TRUE, lose = FALSE;
+    if (dec < 5 && p->GetValue()) { dec = 0; }
     const char* fn = __func__;
     int line = __LINE__;
     std::vector<int> v;

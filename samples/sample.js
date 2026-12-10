@@ -37,6 +37,8 @@ function greet(name, greeting) {
 const arrow = (a, b) => a + b;
 const obj = { key: 1, "quoted-key": 2, nested: { deep: true } };
 const arr = [1, 2, 3];
+const small = arr.filter(x => x < 3).map(y => y);
+arr.forEach(item => { console.log(item); });
 const num = 123, hex = 0xFF, bin = 0b1010, flt = 3.14e-2, big = 10n;
 const re = /ab+c/gi;
 const yes = true, no = false, nothing = null, und = undefined, nan = NaN;
