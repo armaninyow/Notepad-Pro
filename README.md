@@ -2,12 +2,6 @@
 
 Syntax highlighting color themes for the **Notepad Pro** Windhawk mod. Each theme is a ready-to-paste `SyntaxColors` block with a Dark and a Light palette.
 
-## Using a theme
-
-1. Open a file in [`themes/`](themes/) and copy the block under the note.
-2. In Windhawk, go to **Notepad Pro > Settings tab > Textual mode**.
-3. Replace only the `SyntaxColors` section and leave the rest of your settings intact.
-
 ## Contributing
 
 Want to add a theme or improve an existing one? Use the **Theme Helper**. You don't need to fork the repository, edit files, or open a pull request yourself. You only need a free GitHub account.
@@ -25,6 +19,12 @@ A pull request is created automatically from your submission, and it will be rev
 Don't want to submit? Use the **Copy** button to copy the `SyntaxColors` block and paste it straight into Windhawk.
 
 ## Themes
+
+### Using a theme
+
+1. Open a file in [`themes/`](themes/) and copy the block under the note.
+2. In Windhawk, go to **Notepad Pro > Settings tab > Textual mode**.
+3. Replace only the `SyntaxColors` section and leave the rest of your settings intact.
 
 | Theme                    | Source              | Note                            |
 |--------------------------|---------------------|---------------------------------|
