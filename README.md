@@ -10,7 +10,7 @@ Want to add a theme or improve an existing one? Use the **Theme Helper**. You do
 2. **Choose a starting point:**
    * *New theme:* type a name, for example `Rainbow Theme`.
    * *Updating a theme:* pick it from the dropdown. Its current colors load automatically. Keep the same name to update it.
-3. **Edit the colors** in the table (Dark and Light), and fill in the version and credits. (Note: A value that is empty or not valid falls back to its default.)
+3. **Edit the colors** in the table (Dark and Light), and fill in the version and credits. (Note: A value that is empty or invalid falls back to the mod's default for that class.)
 4. Check the **Preview**. You can switch between Dark Mode and Light Mode and between the sample files.
 5. Click **Submit**. A GitHub page opens with everything filled in. Sign in if asked, then click **Create**.
 
