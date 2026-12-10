@@ -26,7 +26,7 @@ Don't want to submit? Use the **Copy** button to copy the `SyntaxColors` block a
 2. In Windhawk, go to **Notepad Pro > Settings tab > Textual mode**.
 3. Replace only the `SyntaxColors` section and leave the rest of your settings intact.
 
-| Theme                    | Source              | Note                            |
+| Theme                    | Source/Credits      | Note                            |
 |--------------------------|---------------------|---------------------------------|
 | Mariana/Breakers         | Sublime Text        | Used in Notepad Pro 1.0.0-1.4.0 |
 | Claude                   | Claude file preview | Used in Notedpad Pro 1.5.0+     |
