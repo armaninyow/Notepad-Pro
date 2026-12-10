@@ -23,7 +23,7 @@ input[type=text],select{width:100%;padding:6px 8px;border:1px solid var(--bd);bo
 table{width:100%;border-collapse:collapse;margin-top:10px}
 th,td{text-align:left;padding:3px 4px;border-bottom:1px solid var(--bd);font-size:12px}
 td input[type=text]{font:12px Consolas,monospace;padding:3px 5px;width:72px}
-td:first-child{white-space:nowrap}
+td:first-child{white-space:nowrap;cursor:help}
 .body{overflow-x:hidden}
 .c{display:flex;gap:4px;align-items:center}
 input[type=color]{width:26px;height:24px;padding:0;border:1px solid var(--bd);border-radius:4px;background:none}
@@ -35,6 +35,12 @@ pre#out{margin:0;font:12px/1.5 Consolas,monospace;white-space:pre;color:var(--fg
 .tabs select{width:auto}
 #pv{margin:0;flex:1;overflow:auto;padding:12px 14px;font:13px/1.5 Consolas,"Cascadia Mono",monospace;white-space:pre;tab-size:4}
 small{color:var(--mut)}
+label.sw{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;font-size:13px;color:var(--fg);cursor:pointer;user-select:none}
+.sw input{display:none}
+.tr{width:34px;height:18px;border-radius:9px;background:var(--bd);position:relative;transition:background .15s}
+.tr::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--bg);transition:left .15s}
+.sw input:checked+.tr{background:var(--ac)}
+.sw input:checked+.tr::after{left:18px}
 .note{margin:0;padding:0 12px 12px;font-size:12px;color:var(--mut)}
 .note code{font:11px Consolas,monospace}
 </style>
@@ -66,7 +72,7 @@ small{color:var(--mut)}
   <h2>3. Preview</h2>
   <div class="tabs">
     <select id="file"></select>
-    <select id="mode"><option value="Dark">Dark Mode</option><option value="Light">Light Mode</option></select>
+    <label class="sw"><input type="checkbox" id="mode"><span class="tr"></span><span id="modeLbl">Dark Mode</span></label>
   </div>
   <pre id="pv"></pre>
 </section>
@@ -74,6 +80,7 @@ small{color:var(--mut)}
 <script>
 const REPO='armaninyow/Notepad-Pro';
 const K='Default Keyword Type String Comment Number Preprocessor Constant DeclarationKeyword ControlKeyword Modifier PrimitiveType ClassName InheritedClass MethodDeclaration MethodCall AnnotationAt AnnotationName ThisSuper Escape TextBlock CharLiteral StringQuote Parameter DocTag DocParam DocRef Operator Separator Key Tag Attribute Invalid Accessor LibraryConstant Property Entity Punctuation Section'.split(' ');
+const DESC=['Plain text and anything not covered by another class', 'Language keywords', 'Type names', 'String contents', 'Comments', 'Numeric literals', 'Preprocessor directives and imports', 'Constants and literal values (true, false, null)', 'Declaration keywords (class, struct, enum, func)', 'Control-flow keywords (if, for, return)', 'Modifiers such as public, static, const', 'Primitive type names (int, bool, double)', 'Class, interface, enum and namespace names', 'Names of inherited classes', 'Declared function and method names', 'Called function and method names', 'The @ of annotations and decorators', 'Annotation and decorator names', 'this, super, self, cls', 'String escape sequences, such as newline and tab codes', 'Text blocks and docstring contents', 'Character literals', 'String delimiters (the quotes)', 'Parameter names', 'Doc-comment tags (@param, @return)', 'Doc-comment parameter names', 'Doc-comment references', 'Operators (+, =, &&)', 'Commas, semicolons and terminators', 'Object and JSON keys', 'HTML/XML tag names and CSS element selectors', 'HTML/XML attributes and CSS class/id selectors', 'Unknown or unterminated tokens', 'Accessors (., ->, ::)', 'Library and predefined constants', 'CSS property names', 'HTML/XML entities and CSS color values', 'Tag brackets and other punctuation delimiters', 'Brackets, braces and parentheses'];
 const D0='EDEDED CC7BF4 FBAD60 9BE963 818898 5EEDED CC7BF4 5EEDED CC7BF4 CC7BF4 CC7BF4 CC7BF4 FBAD60 FBAD60 70B8FF 70B8FF D3D7DE 70B8FF CC7BF4 5EEDED 9BE963 9BE963 9BE963 F7AB5F CC7BF4 818898 818898 EDEDED EDEDED F47B85 F47B85 F07580 F47B85 EDEDED 5EEDED F47B85 5EEDED D3D7DE FFFFFF'.split(' ');
 const L0='1A1A1A 8100C2 B34A00 008000 6E7687 008080 8100C2 008080 8100C2 8100C2 8100C2 8100C2 B34A00 B34A00 0051C2 0051C2 2B303B 0051C2 8100C2 008080 008000 008000 008000 B84F05 8100C2 6E7687 6E7687 1A1A1A 1A1A1A B80A18 B80A18 BD0F1E B80A18 1A1A1A 008080 B80A18 008080 2B303B 000000'.split(' ');
 const blank=()=>({Dark:K.map(()=>'#FFFFFF'),Light:K.map(()=>'#000000')}); // New theme starts all white (dark) / all black (light)
@@ -83,7 +90,7 @@ let samples={};
 const HEX=/^#[0-9A-Fa-f]{6}$/;
 
 function buildRows(){
-  $('rows').innerHTML=K.map((k,i)=>`<tr><td>${k}</td>`+['Dark','Light'].map(m=>
+  $('rows').innerHTML=K.map((k,i)=>`<tr><td title="${DESC[i].replace(/"/g,'&quot;')}">${k}</td>`+['Dark','Light'].map(m=>
    `<td><div class="c"><input type="color" data-m="${m}" data-i="${i}"><input type="text" data-m="${m}" data-i="${i}" maxlength="7" spellcheck="false"></div></td>`).join('')+'</tr>').join('');
   syncInputs();
   $('rows').addEventListener('input',e=>{
@@ -111,7 +118,8 @@ function fileText(){
 function update(){$('out').textContent=yaml();preview();}
 
 function preview(){
-  const f=samples[$('file').value],m=$('mode').value,pv=$('pv');
+  const f=samples[$('file').value],m=$('mode').checked?'Light':'Dark',pv=$('pv');
+  $('modeLbl').textContent=m+' Mode';
   pv.style.background=m==='Dark'?'#272727':'#F9F9F9';
   pv.style.color=C[m][0];
   if(!f){pv.textContent='Loading samples...';return;}
