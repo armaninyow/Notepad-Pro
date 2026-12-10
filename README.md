@@ -29,8 +29,8 @@ Don't want to submit? Use the **Copy** button to copy the `SyntaxColors` block a
 | Theme                    | Source/Credits      | Note                            |
 |--------------------------|---------------------|---------------------------------|
 | Mariana/Breakers         | Sublime Text        | Used in Notepad Pro 1.0.0-1.4.0 |
-| Claude                   | Claude file preview | Used in Notedpad Pro 1.5.0+     |
-| GitHub                   | GitHub code view    |                                 |
+| Claude file preview      | Claude              | Used in Notedpad Pro 1.5.0+     |
+| GitHub code view         | GitHub              |                                 |
 | Dark Modern/Light Modern | Visual Studio Code  |                                 |
 
 Credits for each palette are in the theme files. Not affiliated with any of the projects above.
