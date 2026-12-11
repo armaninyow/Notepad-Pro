@@ -28,7 +28,7 @@ Don't want to submit? Use the **Copy** button to copy the `SyntaxColors` block a
 
 | Theme                    | Source/Credits      | Note                            |
 |--------------------------|---------------------|---------------------------------|
-| Claude file preview      | Claude              | Used in Notedpad Pro 1.5.0+     |
+| Claude file preview      | Claude              |                                 |
 | Dark Modern/Light Modern | Visual Studio Code  |                                 |
 | GitHub code view         | GitHub              |                                 |
 | Mariana/Breakers         | Sublime Text        | Used in Notepad Pro 1.0.0-1.4.0 |
